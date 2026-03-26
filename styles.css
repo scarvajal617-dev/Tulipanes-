@@ -1,0 +1,633 @@
+/* ============================================
+   RESET Y CONFIGURACIÓN BASE
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background: #000;
+    font-family: 'Great Vibes', cursive;
+    min-height: 100vh;
+}
+
+/* ============================================
+   CANVAS PARA EFECTOS
+   ============================================ */
+#starfield, #particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#starfield {
+    z-index: -3;
+}
+
+#particles {
+    z-index: 100;
+}
+
+/* ============================================
+   CIELO NOCTURNO PROFESIONAL
+   ============================================ */
+.night-sky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, 
+        #0a0e27 0%, 
+        #1a1f3a 30%, 
+        #2d1b4e 60%, 
+        #1a1f3a 100%);
+    z-index: -2;
+    overflow: hidden;
+}
+
+.stars-layer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+        radial-gradient(2px 2px at 130px 80px, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 160px 120px, #fff, transparent);
+    background-repeat: repeat;
+    background-size: 200px 150px;
+    animation: twinkle 8s ease-in-out infinite;
+}
+
+.stars-2 {
+    animation-delay: -2s;
+    opacity: 0.7;
+}
+
+.stars-3 {
+    animation-delay: -4s;
+    opacity: 0.5;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 1; transform: translateY(0); }
+    50% { opacity: 0.6; transform: translateY(-2px); }
+}
+
+.aurora {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg,
+        transparent 0%,
+        rgba(100, 200, 255, 0.1) 50%,
+        transparent 100%);
+    animation: aurora 15s ease-in-out infinite;
+}
+
+@keyframes aurora {
+    0%, 100% { opacity: 0.3; transform: translateY(0); }
+    50% { opacity: 0.6; transform: translateY(-20px); }
+}
+
+/* ============================================
+   MENSAJE ROMÁNTICO
+   ============================================ */
+.romantic-message {
+    position: fixed;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 50;
+    opacity: 0;
+    animation: fadeInMessage 3s ease-out 1s forwards;
+}
+
+@keyframes fadeInMessage {
+    to { opacity: 1; }
+}
+
+.title {
+    font-size: 3rem;
+    color: #FFD700;
+    text-shadow: 
+        0 0 10px rgba(255, 215, 0, 0.8),
+        0 0 20px rgba(255, 215, 0, 0.6),
+        0 0 30px rgba(255, 215, 0, 0.4),
+        0 0 40px rgba(255, 215, 0, 0.2);
+    margin-bottom: 10px;
+    animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    from { 
+        text-shadow: 
+            0 0 10px rgba(255, 215, 0, 0.8),
+            0 0 20px rgba(255, 215, 0, 0.6);
+    }
+    to { 
+        text-shadow: 
+            0 0 20px rgba(255, 215, 0, 1),
+            0 0 40px rgba(255, 215, 0, 0.8),
+            0 0 60px rgba(255, 215, 0, 0.6);
+    }
+}
+
+.subtitle {
+    font-size: 1.8rem;
+    color: #FFA500;
+    text-shadow: 0 0 15px rgba(255, 165, 0, 0.8);
+}
+
+/* ============================================
+   BOTÓN SECRETO Y MENSAJE OCULTO
+   ============================================ */
+.reveal-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    border: none;
+    border-radius: 30px;
+    color: #1a1a2e;
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: 0 5px 25px rgba(255, 215, 0, 0.6);
+    transition: all 0.3s ease;
+    z-index: 60;
+    animation: pulseBtn 2s ease-in-out infinite;
+}
+
+.reveal-btn:hover {
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 8px 35px rgba(255, 215, 0, 0.9);
+}
+
+@keyframes pulseBtn {
+    0%, 100% { box-shadow: 0 5px 25px rgba(255, 215, 0, 0.6); }
+    50% { box-shadow: 0 5px 35px rgba(255, 215, 0, 0.9); }
+}
+
+.secret-message {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.98);
+    padding: 20px 40px;
+    border-radius: 20px;
+    color: #1a1a2e;
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.5rem;
+    box-shadow: 0 10px 50px rgba(0,0,0,0.4);
+    z-index: 60;
+    border: 2px solid #FFD700;
+    max-width: 90%;
+    text-align: center;
+}
+
+/* ============================================
+   ESCENA DEL RAMO
+   ============================================ */
+.bouquet-scene {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    perspective: 1000px;
+    z-index: 10;
+}
+
+.bouquet-container {
+    position: relative;
+    width: 600px;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+/* ============================================
+   FLORES COMPLEJAS
+   ============================================ */
+.flower-wrapper {
+    position: absolute;
+    bottom: 250px;
+    transform-origin: bottom center;
+    opacity: 0;
+    animation: flowerEntrance 2s ease-out forwards;
+}
+
+.flower-1 { left: 20%; transform: rotate(-25deg); animation-delay: 1.5s; }
+.flower-2 { left: 30%; transform: rotate(-15deg); animation-delay: 1.8s; }
+.flower-3 { left: 40%; transform: rotate(-5deg); animation-delay: 2.1s; }
+.flower-4 { left: 50%; transform: rotate(0deg); animation-delay: 2.4s; }
+.flower-5 { left: 60%; transform: rotate(5deg); animation-delay: 2.7s; }
+.flower-6 { left: 70%; transform: rotate(15deg); animation-delay: 3s; }
+.flower-7 { left: 50%; transform: rotate(-8deg) translateY(-30px); animation-delay: 3.3s; }
+
+@keyframes flowerEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(100px) rotate(0deg);
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.flower {
+    position: relative;
+    width: 80px;
+    height: 100px;
+    animation: flowerSway 4s ease-in-out infinite;
+}
+
+@keyframes flowerSway {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+}
+
+/* Pétalos detallados */
+.petal {
+    position: absolute;
+    width: 35px;
+    height: 70px;
+    background: linear-gradient(135deg, 
+        #FFD700 0%, 
+        #FFC700 30%, 
+        #FFA500 70%, 
+        #FF8C00 100%);
+    border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+    box-shadow: 
+        0 0 15px rgba(255, 215, 0, 0.6),
+        inset 0 0 10px rgba(255, 255, 255, 0.3);
+    animation: petalGlow 3s ease-in-out infinite alternate;
+}
+
+.petal-1 { bottom: 30px; left: 22px; transform: rotate(0deg); z-index: 6; }
+.petal-2 { bottom: 35px; left: 5px; transform: rotate(-45deg); z-index: 5; }
+.petal-3 { bottom: 35px; right: 5px; transform: rotate(45deg); z-index: 5; }
+.petal-4 { bottom: 40px; left: 0px; transform: rotate(-70deg); z-index: 4; }
+.petal-5 { bottom: 40px; right: 0px; transform: rotate(70deg); z-index: 4; }
+.petal-6 { bottom: 45px; left: 22px; transform: rotate(0deg) scale(0.9); z-index: 3; }
+
+@keyframes petalGlow {
+    from {
+        box-shadow: 
+            0 0 10px rgba(255, 215, 0, 0.5),
+            inset 0 0 8px rgba(255, 255, 255, 0.2);
+    }
+    to {
+        box-shadow: 
+            0 0 25px rgba(255, 215, 0, 0.9),
+            0 0 40px rgba(255, 215, 0, 0.6),
+            inset 0 0 15px rgba(255, 255, 255, 0.4);
+    }
+}
+
+.flower-center {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 50px;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    border-radius: 50%;
+    box-shadow: 
+        0 0 20px rgba(255, 215, 0, 1),
+        0 0 40px rgba(255, 215, 0, 0.8),
+        inset 0 0 15px rgba(255, 255, 255, 0.5);
+    z-index: 7;
+}
+
+.glow-effect {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, 
+        rgba(255, 215, 0, 0.4) 0%, 
+        transparent 70%);
+    animation: pulse 2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+}
+
+/* Tallos con hojas */
+.stem {
+    position: absolute;
+    bottom: -150px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 180px;
+    background: linear-gradient(90deg, 
+        #1a5c1a 0%, 
+        #2d8b2d 50%, 
+        #1a5c1a 100%);
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(34, 139, 34, 0.5);
+}
+
+.leaf {
+    position: absolute;
+    width: 30px;
+    height: 50px;
+    background: linear-gradient(135deg, #2d8b2d, #228b22);
+    border-radius: 0 50% 0 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.leaf-1 {
+    bottom: 80px;
+    left: -25px;
+    transform: rotate(-45deg);
+}
+
+.leaf-2 {
+    bottom: 100px;
+    right: -25px;
+    transform: rotate(135deg);
+}
+
+/* ============================================
+   ENVOLTURA COMPLEJA
+   ============================================ */
+.wrapper-complex {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 300px;
+}
+
+.wrap-layer {
+    position: absolute;
+    background: linear-gradient(135deg, #F5E6D3, #E8D5C4);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.wrap-back {
+    width: 350px;
+    height: 250px;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    border-radius: 20px 20px 10px 10px;
+    background: linear-gradient(180deg, #E8D5C4, #D4C4B0);
+}
+
+.wrap-left {
+    width: 150px;
+    height: 220px;
+    left: -30px;
+    bottom: 30px;
+    transform: rotate(-35deg);
+    border-radius: 15px;
+    background: linear-gradient(135deg, #F5E6D3, #E8D5C4);
+}
+
+.wrap-right {
+    width: 150px;
+    height: 220px;
+    right: -30px;
+    bottom: 30px;
+    transform: rotate(35deg);
+    border-radius: 15px;
+    background: linear-gradient(135deg, #F5E6D3, #E8D5C4);
+}
+
+.wrap-front {
+    width: 300px;
+    height: 150px;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 20px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #D4C4B0, #C4B4A0);
+}
+
+.wrap-fold {
+    position: absolute;
+    background: linear-gradient(135deg, rgba(245, 230, 211, 0.8), rgba(232, 213, 196, 0.8));
+    border-radius: 10px;
+}
+
+.wrap-fold-1 {
+    width: 100px;
+    height: 80px;
+    left: 50px;
+    bottom: 100px;
+    transform: rotate(-20deg);
+}
+
+.wrap-fold-2 {
+    width: 100px;
+    height: 80px;
+    right: 50px;
+    bottom: 100px;
+    transform: rotate(20deg);
+}
+
+/* ============================================
+   MOÑO ELABORADO
+   ============================================ */
+.bow-complex {
+    position: absolute;
+    bottom: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 150px;
+    z-index: 20;
+}
+
+.bow-loop {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, 
+        #DDA0DD 0%, 
+        #DA70D6 50%, 
+        #BA55D3 100%);
+    border-radius: 50% 50% 50% 50%;
+    box-shadow: 
+        0 5px 20px rgba(0,0,0,0.3),
+        inset 0 0 20px rgba(255,255,255,0.3);
+}
+
+.bow-loop-1 {
+    left: 20px;
+    top: 20px;
+    transform: rotate(-45deg);
+}
+
+.bow-loop-2 {
+    right: 20px;
+    top: 20px;
+    transform: rotate(45deg);
+}
+
+.bow-loop-3 {
+    left: 40px;
+    top: 40px;
+    transform: rotate(-30deg) scale(0.8);
+}
+
+.bow-loop-4 {
+    right: 40px;
+    top: 40px;
+    transform: rotate(30deg) scale(0.8);
+}
+
+.bow-center {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #DDA0DD, #DA70D6);
+    border-radius: 50%;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.3);
+}
+
+.bow-ribbon {
+    position: absolute;
+    width: 30px;
+    height: 120px;
+    background: linear-gradient(180deg, #DDA0DD, #DA70D6);
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.ribbon-1 {
+    bottom: -120px;
+    left: 35%;
+    transform: rotate(-15deg);
+}
+
+.ribbon-2 {
+    bottom: -120px;
+    left: 65%;
+    transform: rotate(15deg);
+}
+
+/* ============================================
+   PARTÍCULAS FLOTANTES
+   ============================================ */
+.floating-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #FFD700;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #FFD700;
+    animation: float 10s infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    .title { font-size: 2rem; }
+    .subtitle { font-size: 1.3rem; }
+    
+    .bouquet-container {
+        width: 350px;
+        transform: scale(0.8);
+    }
+    
+    .petal {
+        width: 25px;
+        height: 50px;
+    }
+    
+    .flower-center {
+        width: 20px;
+        height: 35px;
+    }
+    
+    .reveal-btn {
+        font-size: 1.1rem;
+        padding: 10px 20px;
+        bottom: 20px;
+    }
+    
+    .secret-message {
+        font-size: 1.2rem;
+        padding: 15px 25px;
+        bottom: 80px;
+    }
+}
+
+/* ============================================
+   EFECTO DE BRILLO ESPECIAL
+   ============================================ */
+@keyframes specialGlow {
+    0%, 100% {
+        filter: brightness(1) drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+    }
+    50% {
+        filter: brightness(1.3) drop-shadow(0 0 40px rgba(255, 215, 0, 1));
+    }
+}
+
+.flower-wrapper:nth-child(odd) .flower {
+    animation: flowerSway 4s ease-in-out infinite, specialGlow 5s ease-in-out infinite;
+}

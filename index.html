@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Para Ti ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Canvas para efectos de partículas -->
+    <canvas id="starfield"></canvas>
+    <canvas id="particles"></canvas>
+    
+    <!-- Cielo nocturno con gradiente -->
+    <div class="night-sky">
+        <div class="stars-layer stars-1"></div>
+        <div class="stars-layer stars-2"></div>
+        <div class="stars-layer stars-3"></div>
+        <div class="aurora"></div>
+    </div>
+    
+    <!-- Mensaje romántico -->
+    <div class="romantic-message">
+        <h1 class="title">Hay personas que merecen flores sin motivo</h1>
+        <p class="subtitle">💛 Tú eres una de ellas 💛</p>
+    </div>
+
+    <!-- Botón secreto -->
+    <button class="reveal-btn" id="revealBtn" onclick="revealSecret()">
+        ¿Qué significan estas flores? 🌻
+    </button>
+
+    <!-- Mensaje secreto (oculto al inicio) -->
+    <div class="secret-message" id="secretMessage" style="display: none;">
+        <p>Significan... Quería decirte algo que llevo tiempo guardando… tú siempre me has gustado, y la verdad es que nunca dejaste de importarme. Sé que tal vez hubo cosas de mi parte que no estuvieron bien, y de corazón te pido perdón por eso.
+Hoy solo quiero ser sincero contigo: me gustaría que intentáramos algo, empezar de nuevo, pero esta vez bien, con todo. Porque lo que siento por ti es real y quiero darte lo mejor de mí.
+Si me das la oportunidad, de verdad quiero que todo sea diferente 💛
+</p>
+    </div>
+    
+    <!-- Contenedor principal del ramo -->
+    <div class="bouquet-scene">
+        <div class="bouquet-container">
+            <!-- Flores individuales con animaciones -->
+            <div class="flower-wrapper flower-1">
+                <div class="flower">
+                    <div class="petal petal-1"></div>
+                    <div class="petal petal-2"></div>
+                    <div class="petal petal-3"></div>
+                    <div class="petal petal-4"></div>
+                    <div class="petal petal-5"></div>
+                    <div class="petal petal-6"></div>
+                    <div class="flower-center"></div>
+                    <div class="glow-effect"></div>
+                </div>
+                <div class="stem">
+                    <div class="leaf leaf-1"></div>
+                    <div class="leaf leaf-2"></div>
+                </div>
+            </div>
+            
+            <div class="flower-wrapper flower-2">
+                <div class="flower">
+                    <div class="petal petal-1"></div>
+                    <div class="petal petal-2"></div>
+                    <div class="petal petal-3"></div>
+                    <div class="petal petal-4"></div>
+                    <div class="petal petal-5"></div>
+                    <div class="petal petal-6"></div>
+                    <div class="flower-center"></div>
+                    <div class="glow-effect"></div>
+                </div>
+                <div class="stem">
+                    <div class="leaf leaf-1"></div>
+                    <div class="leaf leaf-2"></div>
+                </div>
+            </div>
+            
+            <div class="flower-wrapper flower-3">
+                <div class="flower">
+                    <div class="petal petal-1"></div>
+                    <div class="petal petal-2"></div>
+                    <div class="petal petal-3"></div>
+                    <div class="petal petal-4"></div>
+                    <div class="petal petal-5"></div>
+                    <div class="petal petal-6"></div>
+                    <div class="flower-center"></div>
+                    <div class="glow-effect"></div>
+                </div>
+                <div class="stem">
+                    <div class="leaf leaf-1"></div>
+                    <div class="leaf leaf-2"></div>
+                </div>
+            </div>
+            
+            <div class="flower-wrapper flower-4">
+                <div class="flower">
+                    <div class="petal petal-1"></div>
+                    <div class="petal petal-2"></div>
+                    <div class="petal petal-3"></div>
+                    <div class="petal petal-4"></div>
+                    <div class="petal petal-5"></div>
+                    <div class="petal petal-6"></div>
+                    <div class="flower-center"></div>
+                    <div class="glow-effect"></div>
+                </div>
+                <div class="stem">
+                    <div class="leaf leaf-1"></div>
+                    <div class="leaf leaf-2"></div>
+                </div>
+            </div>
+            
+            <div class="flower-wrapper flower-5">
+                <div class="flower">
+                    <div class="petal petal-1"></div>
+                    <div class="petal petal-2"></div>
+                    <div class="petal petal-3"></div>
+                    <div class="petal petal-4"></div>
+                    <div class="petal petal-5"></div>
+                    <div class="petal petal-6"></div>
+                    <div class="flower-center"></div>
+                    <div class="glow-effect"></div>
+                </div>
+                <div class="stem">
+                    <div class="leaf leaf-1"></div>
+                    <div class="leaf leaf-2"></div>
+                </div>
+            </div>
+            
+            <div class="flower-wrapper flower-6">
+                <div class="flower">
+                    <div class="petal petal-1"></div>
+                    <div class="petal petal-2"></div>
+                    <div class="petal petal-3"></div>
+                    <div class="petal petal-4"></div>
+                    <div class="petal petal-5"></div>
+                    <div class="petal petal-6"></div>
+                    <div class="flower-center"></div>
+                    <div class="glow-effect"></div>
+                </div>
+                <div class="stem">
+                    <div class="leaf leaf-1"></div>
+                    <div class="leaf leaf-2"></div>
+                </div>
+            </div>
+            
+            <div class="flower-wrapper flower-7">
+                <div class="flower">
+                    <div class="petal petal-1"></div>
+                    <div class="petal petal-2"></div>
+                    <div class="petal petal-3"></div>
+                    <div class="petal petal-4"></div>
+                    <div class="petal petal-5"></div>
+                    <div class="petal petal-6"></div>
+                    <div class="flower-center"></div>
+                    <div class="glow-effect"></div>
+                </div>
+                <div class="stem">
+                    <div class="leaf leaf-1"></div>
+                    <div class="leaf leaf-2"></div>
+                </div>
+            </div>
+            
+            <!-- Envoltura compleja -->
+            <div class="wrapper-complex">
+                <div class="wrap-layer wrap-back"></div>
+                <div class="wrap-layer wrap-left"></div>
+                <div class="wrap-layer wrap-right"></div>
+                <div class="wrap-layer wrap-front"></div>
+                <div class="wrap-fold wrap-fold-1"></div>
+                <div class="wrap-fold wrap-fold-2"></div>
+            </div>
+            
+            <!-- Moño elaborado -->
+            <div class="bow-complex">
+                <div class="bow-loop bow-loop-1"></div>
+                <div class="bow-loop bow-loop-2"></div>
+                <div class="bow-loop bow-loop-3"></div>
+                <div class="bow-loop bow-loop-4"></div>
+                <div class="bow-center"></div>
+                <div class="bow-ribbon ribbon-1"></div>
+                <div class="bow-ribbon ribbon-2"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Partículas flotantes -->
+    <div class="floating-particles" id="floatingParticles"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
